@@ -6,14 +6,13 @@ build-backend = "setuptools.build_meta"
 name = "cortipy"
 description = "Python EEG acquisition and analysis toolkit"
 readme = "README.md"
-requires-python = ">=3.9,<3.13"
+requires-python = ">=3.10,<3.13"
 authors = [{ name = "CortiPy developers" }]
 license = { text = "Apache-2.0" }
 classifiers = [
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -76,9 +75,9 @@ version = { attr = "cortipy.__version__" }
 
 [tool.ruff]
 line-length = 100
-# Match requires-python (>=3.9). Targeting py312 made Ruff suggest syntax that
-# cannot run on 3.9, e.g. zip(..., strict=True).
-target-version = "py39"
+# Match requires-python (>=3.10). Targeting py312 would make Ruff suggest syntax
+# that cannot run on the oldest supported version.
+target-version = "py310"
 # Separate Git repository with its own tooling; not ours to lint or fix from here.
 exclude = ["CortiPy_VEP_Ear_Study"]
 
@@ -92,6 +91,8 @@ ignore = [
     "B027",   # empty method in an ABC without @abstractmethod: ModuleBase's
               # documented optional hooks (on_connected, ...) are meant to be
               # no-ops unless a subclass overrides them
+    "B905",   # zip-without-explicit-strict (13); strict=True raises on length
+              # mismatch, so each call site needs checking, not a blanket fix
     "E501",   # line-too-long (726)
     "I001",   # unsorted-imports; autofix would reorder the deliberate late
               # imports in core/context.py and core/pipeline.py and reintroduce

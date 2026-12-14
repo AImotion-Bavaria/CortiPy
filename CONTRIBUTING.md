@@ -21,7 +21,7 @@ pytest
 3) For UI development: `streamlit run apps/streamlit_app.py`
 
 ## Coding guidelines
-- Python 3.9–3.12; follow PEP8/PEP257; prefer type hints.
+- Python 3.10–3.12; follow PEP8/PEP257; prefer type hints.
 - Keep public APIs documented; add docstrings for new modules/functions.
 - Add comments only where code is non-obvious (performance, clinical rationale, device quirks).
 - Update docs/README when behavior or interfaces change.
