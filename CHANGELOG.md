@@ -2,7 +2,7 @@
 
 All notable changes to this project will be documented in this file.
 
-## Unreleased
+## [v0.2.5] - 2026-12-14
 - `CortiPySourceRevision` ignores submodules: changes in the study repository no longer mark a recording `-dirty`.
 - Dropped Python 3.9 (end of life; no longer available on GitHub's CI runners). CortiPy now needs Python 3.10–3.12.
 
