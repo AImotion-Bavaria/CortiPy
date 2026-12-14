@@ -43,23 +43,41 @@ def _source_revision() -> Optional[str]:
 
     Returns None when CortiPy runs from an installed copy with no repository, or when
     git is unavailable - the version is then the only provenance we can record.
+
+    Submodules (e.g. study repositories with analysis outputs) are not part of the
+    acquisition code, so changes inside them do not mark the revision dirty. git
+    describe --dirty has no option to skip submodules, hence the separate diff.
     """
     repo_root = Path(__file__).resolve().parents[2]
     if not (repo_root / ".git").exists():
         return None
     try:
-        completed = subprocess.run(
-            ["git", "-C", str(repo_root), "describe", "--tags", "--always", "--dirty"],
+        described = subprocess.run(
+            ["git", "-C", str(repo_root), "describe", "--tags", "--always"],
             capture_output=True,
             text=True,
             timeout=5,
             check=False,
         )
+        if described.returncode != 0:
+            return None
+        diff = subprocess.run(
+            ["git", "-C", str(repo_root), "diff", "--quiet", "--ignore-submodules", "HEAD"],
+            capture_output=True,
+            timeout=5,
+            check=False,
+        )
     except (OSError, subprocess.SubprocessError):
         return None
-    if completed.returncode != 0:
+    revision = described.stdout.strip()
+    if not revision:
         return None
-    return completed.stdout.strip() or None
+    # diff --quiet exits 1 when tracked files differ from HEAD; anything else is an error.
+    if diff.returncode == 1:
+        revision += "-dirty"
+    elif diff.returncode != 0:
+        return None
+    return revision
 
 
 # Acquisition parameters carried through the JSON-LD graph, as
