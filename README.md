@@ -36,7 +36,7 @@ device or imported data  ->  pipeline  ->  modules  ->  evaluation  ->  UI or ex
 
 ## Installation
 
-CortiPy needs Python 3.9 to 3.12.
+CortiPy needs Python 3.10 to 3.12.
 
 ```bash
 # Windows (PowerShell)
@@ -263,7 +263,7 @@ No EEG hardware is needed; the tests run on the dummy device. The MATLAB parity 
 in `tests/regression/test_evaluators.py` are skipped unless `CORTIPY_RUN_REGRESSION=1`
 is set and the MATLAB-generated fixtures are present.
 
-CI runs Ruff, pytest on Python 3.9 to 3.12 and a package build for pull requests and
+CI runs Ruff, pytest on Python 3.10 to 3.12 and a package build for pull requests and
 for pushes to `main`.
 
 ## Documentation and support
