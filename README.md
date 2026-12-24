@@ -25,6 +25,7 @@ device or imported data  ->  pipeline  ->  modules  ->  evaluation  ->  UI or ex
 - [Repository layout](#repository-layout)
 - [Testing](#testing)
 - [Documentation and support](#documentation-and-support)
+- [Citation](#citation)
 - [Roadmap](#roadmap)
 - [License and third-party components](#license-and-third-party-components)
 
@@ -273,7 +274,26 @@ for pushes to `main`.
 - See [CONTRIBUTING.md](CONTRIBUTING.md) and [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) before opening a pull request.
 - Report bugs through the issue templates. Report vulnerabilities as described in [SECURITY.md](SECURITY.md), not in a public issue. Response target: within 5 business days.
 - Do not include identifiable participant data in issues or pull requests.
-- To cite CortiPy, use [CITATION.cff](CITATION.cff).
+
+## Citation
+
+If you use CortiPy in your research, please cite the
+[EMBC 2026 paper](https://doi.org/10.1109/EMBC60369.2026.11837260):
+
+```bibtex
+@inproceedings{kreilinger2026cortipy,
+  title     = {{CortiPy}: Unifying Real-Time Acquisition with Semantic Columnar Storage for Evoked Potentials},
+  author    = {Kreilinger, Laurens and Mondal, Rahul and Heinzmann, Jonas and Zott, Stefan and Cato, Patrick and Hemmert, Werner and Karg, Sonja},
+  booktitle = {2026 48th Annual International Conference of the IEEE Engineering in Medicine \& Biology Society (EMBC)},
+  year      = {2026},
+  month     = jul,
+  pages     = {3933--3939},
+  publisher = {IEEE},
+  doi       = {10.1109/EMBC60369.2026.11837260}
+}
+```
+
+The same reference is available in machine-readable form in [CITATION.cff](CITATION.cff).
 
 ## Roadmap
 

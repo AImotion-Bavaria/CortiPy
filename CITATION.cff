@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "If you use CortiPy in research or clinical evaluation, please cite this project."
+message: "If you use CortiPy in research or clinical evaluation, please cite the paper below."
 title: "CortiPy: Python EEG acquisition and analysis toolkit"
 version: "v0.2.5"
 authors:
@@ -13,7 +13,7 @@ keywords:
   - bioinformatics
   - medical-informatics
 license: "Apache-2.0"
-repository-code: "https://github.com/CortiPy/CortiPy"
+repository-code: "https://github.com/AImotion-Bavaria/CortiPy"
 contact:
   - email: "joh1391@thi.de"
     name: "CortiPy Maintainers (J. Heinzmann)"
@@ -21,3 +21,37 @@ contact:
     name: "CortiPy Maintainers (R. Mondal)"
   - email: "Laurens.Kreilinger@thi.de"
     name: "CortiPy Maintainers (L. Kreilinger)"
+preferred-citation:
+  type: conference-paper
+  title: "CortiPy: Unifying Real-Time Acquisition with Semantic Columnar Storage for Evoked Potentials"
+  authors:
+    - family-names: "Kreilinger"
+      given-names: "Laurens"
+    - family-names: "Mondal"
+      given-names: "Rahul"
+    - family-names: "Heinzmann"
+      given-names: "Jonas"
+    - family-names: "Zott"
+      given-names: "Stefan"
+    - family-names: "Cato"
+      given-names: "Patrick"
+    - family-names: "Hemmert"
+      given-names: "Werner"
+    - family-names: "Karg"
+      given-names: "Sonja"
+  collection-title: "2026 48th Annual International Conference of the IEEE Engineering in Medicine & Biology Society (EMBC)"
+  conference:
+    name: "EMBC 2026"
+    city: "Toronto"
+    region: "ON"
+    country: "CA"
+    date-start: 2026-07-26
+    date-end: 2026-07-30
+  publisher:
+    name: "IEEE"
+  year: 2026
+  month: 7
+  start: 3933
+  end: 3939
+  doi: "10.1109/EMBC60369.2026.11837260"
+  url: "https://ieeexplore.ieee.org/document/11837260"
