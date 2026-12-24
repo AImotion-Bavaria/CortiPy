@@ -278,7 +278,7 @@ for pushes to `main`.
 ## Citation
 
 If you use CortiPy in your research, please cite the
-[EMBC 2026 paper](https://doi.org/10.1109/embc60369.2026.11837260):
+[EMBC 2026 paper](https://doi.org/10.1109/EMBC60369.2026.11837260):
 
 ```bibtex
 @inproceedings{kreilinger2026cortipy,
@@ -289,7 +289,7 @@ If you use CortiPy in your research, please cite the
   month     = jul,
   pages     = {3933--3939},
   publisher = {IEEE},
-  doi       = {10.1109/embc60369.2026.11837260}
+  doi       = {10.1109/EMBC60369.2026.11837260}
 }
 ```
 
