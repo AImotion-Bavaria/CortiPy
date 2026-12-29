@@ -220,6 +220,28 @@ BIDSLoader("exports/oddball_bids").to_bids(result.raw, subject="01", task="oddba
 bin_loader.write_bin(result.raw, "exports/oddball_bin", params=result.metadata["params"], overwrite=True)
 ```
 
+### Choose the primary SSVEP frequency from a saved layout
+
+`SsvepEvaluator` uses the first entry of `Parameters.StimFreq` for the
+F-test. Sorting a multi-target layout by frequency can therefore change
+the question being tested. If your stimulus tool saved an
+[SSTIM](https://w3id.org/sstim) Turtle layout, this optional offline example
+prints a parameter fragment in the label order you choose.
+
+```sh
+python -m pip install sstim==0.5.1
+python docs/ssvep/ssvep_targets.py targets.ttl B A
+python docs/ssvep/check_targets.py
+```
+
+For targets A at 8 Hz and B at 12 Hz the result is `{"StimFreq": [12.0, 8.0]}`.
+Check the labels against your event mapping and the frequencies against
+your recording's sampling rate before using the fragment. The script
+requires one layout of distinct, fixed-rate visual luminance targets.
+It deliberately rejects phase-only distinctions that a list of rates
+would lose. Keep the original layout for phase and waveform. No files in
+the recording or BIDS dataset are changed.
+
 ## Format benchmark experiments
 
 `experiments/run_all_experiments.py` runs all three experiments and generates the paper
